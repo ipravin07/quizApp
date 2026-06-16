@@ -50,7 +50,7 @@ You don't need to install anything.
 
 1. Open this project with the **link:** https://github.com/ipravin07/quizApp
 2. Copy the code 
-3. Open a code editor lile- VS Code 
+3. Open a code editor like- VS Code 
 4. Hit **Start Quiz** and go
 
 That's it.
