@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeQuiz</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="screen active" id="screen-start">
+      <div class="start-header">
+        <div class="logo">CodeQuiz</div>
+        <h1>Test Your<br><span>CS Knowledge</span></h1>
+        <p class="subtitle">10 questions across core CS topics.<br>15 seconds per question. No hints.</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="val">10</span>
+          <span class="label">Questions</span>
+        </div>
+        <div class="info-card">
+          <span class="val">15s</span>
+          <span class="label">Per Question</span>
+        </div>
+        <div class="info-card">
+          <span class="val">+10</span>
+          <span class="label">Per Correct</span>
+        </div>
+      </div>
+
+      <div class="categories">
+        <span class="chip">Data Structures</span>
+        <span class="chip">Algorithms</span>
+        <span class="chip">OOP</span>
+        <span class="chip">OS Concepts</span>
+        <span class="chip">Networking</span>
+        <span class="chip">Databases</span>
+      </div>
+
+      <button class="btn" onclick="startQuiz()">Start Quiz</button>
+    </div>
+    <div class="screen" id="screen-quiz">
+      <div class="quiz-header">
+        <div class="q-counter">Question <span id="q-num">1</span> / 10</div>
+        <div class="score-badge">Score: <span id="score-display">0</span></div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:10%"></div>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="timer-label" id="timer-label">15</div>
+        <div class="timer-track">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+      </div>
+
+      <div class="q-category" id="q-category"></div>
+
+      <div class="question-card">
+        <div class="question-text" id="question-text"></div>
+      </div>
+
+      <div class="options" id="options"></div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <button class="btn" id="next-btn" onclick="nextQuestion()" style="display:none">
+        Next →
+      </button>
+    </div>
+
+    <div class="screen" id="screen-result">
+      <div class="result-center">
+        <div
+          style="color:var(--muted);
+          font-family:'JetBrains Mono',monospace;
+          font-size:12px;letter-spacing:.12em;
+          text-transform:uppercase;margin-bottom:12px;">
+          
+          Quiz Complete</div>
+        <div class="big-score" id="final-score"></div>
+        <div class="result-label">out of 100 points</div>
+      </div>
+
+      <div class="rank-card">
+        <div class="rank-title" id="rank-title"></div>
+        <div class="rank-desc" id="rank-desc"></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-val" id="stat-correct" style="color:var(--green)"></span>
+          <span class="stat-label">Correct</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val" id="stat-wrong" style="color:var(--red)"></span>
+          <span class="stat-label">Wrong</span>
+        </div>
+        <div class="stat">
+          <span class="stat-val" id="stat-skipped" style="color:var(--muted)"></span>
+          <span class="stat-label">Skipped</span>
+        </div>
+      </div>
+      <button class="btn" onclick="restartQuiz()">↺ Try Again</button>
+      <button class="btn btn-outline" onclick="showStart()">← Back to Home</button>
+    </div>
+  </div>
+
+<script src="../JS/script.js"></script>
+</body>
+</html>
